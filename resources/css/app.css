@@ -1,0 +1,261 @@
+@import "tailwindcss";
+
+@theme {
+    --font-sans: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ============================================================
+   RESET & BASE
+============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f0f4f8;
+    color: #2d3748;
+    min-height: 100vh;
+}
+
+/* ============================================================
+   HEADER
+============================================================ */
+header {
+    background: #1a202c;
+    color: #fff;
+    padding: 24px 40px;
+    border-bottom: 4px solid #4299e1;
+}
+header h1 { font-size: 1.6rem; font-weight: 700; }
+header p  { font-size: 0.9rem; color: #a0aec0; margin-top: 4px; }
+
+/* ============================================================
+   KONSEP SINGKAT (info box)
+============================================================ */
+.info-box {
+    background: #ebf8ff;
+    border-left: 5px solid #4299e1;
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: #2c5282;
+}
+.info-box strong { display: block; font-size: 0.95rem; margin-bottom: 6px; color: #1a365d; }
+
+/* ============================================================
+   LAYOUT
+============================================================ */
+.container { max-width: 860px; margin: 40px auto; padding: 0 20px 60px; }
+
+/* ============================================================
+   TAB NAVIGATION
+============================================================ */
+.tabs { display: flex; gap: 0; margin-bottom: 0; }
+.tab-btn {
+    flex: 1;
+    padding: 14px;
+    background: #e2e8f0;
+    border: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: #4a5568;
+    border-radius: 8px 8px 0 0;
+    transition: background 0.2s, color 0.2s;
+}
+.tab-btn.active { background: #fff; color: #2b6cb0; border-bottom: 3px solid #4299e1; }
+.tab-btn:first-child { margin-right: 4px; }
+
+/* ============================================================
+   CARD / TAB PANEL
+============================================================ */
+.card {
+    background: #fff;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    padding: 32px;
+}
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ============================================================
+   FORM ELEMENTS
+============================================================ */
+.form-group          { margin-bottom: 20px; }
+label                { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; }
+label span.optional  { font-weight: 400; color: #718096; font-size: 0.82rem; }
+
+textarea, input[type="text"], select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    background: #f7fafc;
+    transition: border 0.2s;
+}
+textarea:focus, input[type="text"]:focus, select:focus {
+    outline: none;
+    border-color: #4299e1;
+    background: #fff;
+}
+textarea { resize: vertical; min-height: 110px; }
+
+.divider {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #a0aec0;
+    margin: 12px 0;
+    position: relative;
+}
+.divider::before, .divider::after {
+    content: '';
+    display: inline-block;
+    width: 42%;
+    height: 1px;
+    background: #e2e8f0;
+    vertical-align: middle;
+    margin: 0 8px;
+}
+
+input[type="file"] {
+    width: 100%;
+    padding: 8px;
+    border: 1px dashed #bee3f8;
+    border-radius: 6px;
+    background: #ebf8ff;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 13px;
+    background: #4299e1;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 8px;
+}
+.btn-submit:hover  { background: #2b6cb0; }
+.btn-submit:active { transform: scale(0.98); }
+
+/* ============================================================
+   RESULT BOX
+============================================================ */
+.result-box {
+    margin-top: 28px;
+    background: #1a202c;
+    border-radius: 8px;
+    padding: 24px;
+    color: #e2e8f0;
+}
+.result-box h3  { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: #718096; margin-bottom: 12px; }
+.result-source  { font-size: 0.82rem; color: #a0aec0; margin-bottom: 10px; }
+
+.hash-output {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.88rem;
+    word-break: break-all;
+    background: #2d3748;
+    border: 1px solid #4a5568;
+    border-radius: 6px;
+    padding: 12px 16px;
+    color: #68d391;
+    line-height: 1.6;
+    margin-top: 6px;
+}
+
+.algo-badge {
+    display: inline-block;
+    background: #2c5282;
+    color: #bee3f8;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Hasil VALID */
+.verdict-valid {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #276749;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+}
+.verdict-valid .icon  { font-size: 2rem; }
+.verdict-valid .label { font-size: 1.1rem; font-weight: 700; color: #9ae6b4; }
+.verdict-valid .desc  { font-size: 0.82rem; color: #c6f6d5; margin-top: 2px; }
+
+/* Hasil TIDAK VALID */
+.verdict-invalid {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #742a2a;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+}
+.verdict-invalid .icon  { font-size: 2rem; }
+.verdict-invalid .label { font-size: 1.1rem; font-weight: 700; color: #fc8181; }
+.verdict-invalid .desc  { font-size: 0.82rem; color: #feb2b2; margin-top: 2px; }
+
+.compare-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.8rem; }
+.compare-table th, .compare-table td { padding: 8px 12px; border: 1px solid #4a5568; text-align: left; }
+.compare-table th { background: #2d3748; color: #a0aec0; font-weight: 600; }
+.compare-table td { font-family: 'Courier New', monospace; word-break: break-all; }
+.match-yes { color: #68d391; }
+.match-no  { color: #fc8181; }
+
+/* ============================================================
+   ERROR MESSAGE
+============================================================ */
+.error-msg {
+    background: #fff5f5;
+    border: 1px solid #fc8181;
+    color: #c53030;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+}
+
+svg.icon {
+    width: 1.2em;
+    height: 1.2em;
+    vertical-align: middle;
+    margin-right: 8px;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.tab-btn svg.icon {
+    margin-right: 10px;
+}
+
+.verdict-valid .icon, .verdict-invalid .icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.verdict-valid .icon svg, .verdict-invalid .icon svg {
+    width: 2.5rem;
+    height: 2.5rem;
+}
